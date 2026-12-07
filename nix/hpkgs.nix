@@ -30,8 +30,8 @@ pkgs.haskellPackages.override {
     # at crypton 1.1, its tls/x509 cap crypton < 1.2, and it has dropped mysql80.
     crypton = fromHackage hnew {
       pkg = "crypton";
-      ver = "2.2.6";
-      sha256 = "sha256-Ll/UXRpvON64iincSgzFkcIA9CK9EeAygcjveYTlVoU=";
+      ver = "2.3.2";
+      sha256 = "sha256-DKf9VZakBcbyKCvfitSEgREqlUacqLZNvCQvxrksjGw=";
     };
     ram = fromHackage hnew {
       pkg = "ram";
@@ -40,13 +40,13 @@ pkgs.haskellPackages.override {
     };
     crypton-x509 = fromHackage hnew {
       pkg = "crypton-x509";
-      ver = "1.10.1";
-      sha256 = "sha256-HO3P1sWDmcesBB40ERkMTVEmON5Z6J5CZ7fCfm2jj0s=";
+      ver = "1.11.1";
+      sha256 = "sha256-Fg6WVsp5+CTUrMt337UxCMUK621Rpaj/IrZparPGhig=";
     };
     crypton-x509-store = fromHackage hnew {
       pkg = "crypton-x509-store";
-      ver = "1.10.0";
-      sha256 = "sha256-aPUxmoF6OQSq8xJyFfPQwG4+EAwoBZs3y6vxSERqVdI=";
+      ver = "1.10.2";
+      sha256 = "sha256-v1F4GgPVIAbJwxBv7ZKIKEHHdkMFTgupg3z/LD7pOYY=";
     };
     # Decision: unwitch is not in the pinned nixpkgs, so it comes from Hackage.
     unwitch = fromHackage hnew {
@@ -56,25 +56,27 @@ pkgs.haskellPackages.override {
     };
     crypton-x509-system = fromHackage hnew {
       pkg = "crypton-x509-system";
-      ver = "1.10.0";
-      sha256 = "sha256-CweEELCYvhtGiodo7x0PK4lr8xxD6khrXsI5/ZLqHb8=";
+      ver = "1.10.2";
+      sha256 = "sha256-vdR15y6cFDSKjFImpE7hJU61M5Clqyv74Wa3ylXE9gA=";
     };
     crypton-x509-validation = fromHackage hnew {
       pkg = "crypton-x509-validation";
-      ver = "1.10.1";
-      sha256 = "sha256-zzhbkOS/0+NpG67dCPLH+rt8Hq31vEZeukEJKL3tRJE=";
+      ver = "1.11.0";
+      sha256 = "sha256-9MmEoy6R1B/HcnTR+/e/G3BIGbkyEjWE0GYgG1rtXg8=";
     };
     tls = fromHackage hnew {
       pkg = "tls";
-      ver = "2.5.1";
-      sha256 = "sha256-24NGzNJMJUwMuCkyQSb+uLULBosb4b4/QP0VtH9NkKg=";
+      ver = "2.6.5";
+      sha256 = "sha256-r0leduOUBijU3stiwjnejf75C7ts7nDUu0Y1bw2JnZo=";
     };
-    hpke = fromHackage hnew {
+    # The 0.4.0 tarball caps crypton < 2.3; Hackage revision 1 lifts that to
+    # < 2.4, but callHackageDirect reads the tarball, hence the jailbreak.
+    hpke = pkgs.haskell.lib.doJailbreak (fromHackage hnew {
       pkg = "hpke";
       ver = "0.4.0";
       sha256 = "sha256-jIYXGVaSSM4DCiG3Sdu7U6x8+0JsoAcIff0A08FJb7U=";
-    };
-    # tls 2.5 needs ech-config >= 0.0.2; the pinned nixpkgs has 0.0.1.
+    });
+    # tls 2.5 and up need ech-config >= 0.0.2; the pinned nixpkgs has 0.0.1.
     ech-config = fromHackage hnew {
       pkg = "ech-config";
       ver = "0.0.2";
