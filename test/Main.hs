@@ -5,6 +5,7 @@ import qualified QC.Combinator as Combinator
 import Test.Tasty (defaultMain, testGroup)
 import qualified JSON
 import qualified Sha1Scramble
+import qualified RsaPublicKey
 import qualified Sha256Scramble
 import qualified Ed25519Scramble
 import qualified StringLiterals
@@ -43,6 +44,7 @@ main = do
          ]
       , Sha1Scramble.tests
       , Sha256Scramble.tests
+      , RsaPublicKey.tests
       , Ed25519Scramble.tests
       , BoundsCheck.tests
       , ConnectInfoShow.tests

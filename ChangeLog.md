@@ -1,5 +1,16 @@
 # Revision history for mysql-haskell
 
+## 1.6.1 -- unreleased
+
+Dependency bounds only, no change to the API or behaviour. Builds against
+crypton 2.3 and tls 2.6, which Stackage nightly moves to, and reads the RSA
+key of `caching_sha2_password` through `crypton-asn1-encoding` and
+`crypton-asn1-types` instead of the unmaintained `asn1-encoding` and
+`asn1-types`.
+
+* Allow crypton 2.3 and tls 2.6, depend on the crypton-asn1 packages
+  [#121](https://github.com/winterland1989/mysql-haskell/pull/121)
+
 ## 1.6.0 -- unreleased
 
 * TLS handshakes now send the server name (SNI) unless it is an IP address, so
