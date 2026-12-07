@@ -1,6 +1,6 @@
 # Revision history for mysql-haskell
 
-## 1.6.1 -- unreleased
+## 1.6.0 2026.12.07 
 
 Dependency bounds only, no change to the API or behaviour. Builds against
 crypton 2.3 and tls 2.6, which Stackage nightly moves to, and reads the RSA
