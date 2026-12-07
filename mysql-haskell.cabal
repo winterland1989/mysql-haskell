@@ -170,6 +170,7 @@ test-suite test
     QC.Common
     Orphans
     ResultCharsets
+    RsaPublicKey
     Sha1Scramble
     Sha256Scramble
     StringLiterals
